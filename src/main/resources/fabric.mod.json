@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "localcapes",
+  "version": "${version}",
+  "name": "SCape",
+  "description": "Client-side capes. Supports Minecraft, SkinMC.net and LabyMod (laby.net) cape formats; elytra generated automatically. Only you see it.",
+  "authors": ["you"],
+  "license": "MIT",
+  "icon": "assets/localcapes/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.localcapes.LocalCapesClient"] },
+  "mixins": [ { "config": "localcapes.mixins.json", "environment": "client" } ],
+  "depends": {
+    "fabricloader": ">=0.19.1",
+    "minecraft": ">=26.2",
+    "java": ">=25"
+  }
+}
