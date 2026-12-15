@@ -8,6 +8,13 @@ base { archivesName = project.archives_base_name }
 
 repositories {
     maven { url = "https://maven.fabricmc.net/" }
+    // Mojang-patched libraries (e.g. lwjgl-freetype 3.4.1-mojang-...) are hosted here, not on Maven Central.
+    maven {
+        name = "MojangLibraries"
+        url = "https://libraries.minecraft.net/"
+        metadataSources { mavenPom(); artifact() }
+    }
+    mavenCentral()
 }
 
 dependencies {
