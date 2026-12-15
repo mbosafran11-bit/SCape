@@ -1,39 +1,63 @@
+
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.15.5'
+    id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
 }
 
 version = project.mod_version
 group = project.maven_group
-base { archivesName = project.archives_base_name }
+
+base {
+    archivesName = project.archives_base_name
+}
 
 repositories {
-    maven { url = "https://maven.fabricmc.net/" }
-    // Mojang-patched libraries (e.g. lwjgl-freetype 3.4.1-mojang-...) are hosted here, not on Maven Central.
+    // Fabric Maven
+    maven {
+        name = "Fabric"
+        url = "https://maven.fabricmc.net/"
+    }
+
+    // Mojang libraries (LWJGL patched dependencies)
     maven {
         name = "MojangLibraries"
         url = "https://libraries.minecraft.net/"
-        metadataSources { mavenPom(); artifact() }
+
+        metadataSources {
+            mavenPom()
+            artifact()
+        }
     }
+
+    // Maven Central
     mavenCentral()
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
+
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    // Only used for FabricLoader/ClientModInitializer; no Fabric API modules are touched at runtime.
+
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 }
 
+// Java 25 for Minecraft 26.2
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = 25
+    options.release = 25
 }
 
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+
     withSourcesJar()
 }
 
+// Expand mod version in fabric.mod.json
 processResources {
     inputs.property "version", project.version
-    filesMatching("fabric.mod.json") { expand "version": inputs.properties.version }
+
+    filesMatching("fabric.mod.json") {
+        expand "version": inputs.properties.version
+    }
 }
